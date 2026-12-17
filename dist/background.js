@@ -1,0 +1,1 @@
+"use strict";(()=>{chrome.sidePanel.setPanelBehavior({openPanelOnActionClick:!0});chrome.storage.local.setAccessLevel({accessLevel:"TRUSTED_CONTEXTS"});chrome.tabs.onRemoved.addListener(e=>chrome.storage.session.remove("tab-"+e));chrome.tabs.onUpdated.addListener((e,s)=>{s.status==="loading"&&chrome.storage.session.remove("tab-"+e)});})();

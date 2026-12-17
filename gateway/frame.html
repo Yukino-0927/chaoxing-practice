@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <style>
+    body {
+      margin: 0;
+      font: 16px/1.6 system-ui;
+      color: #1c3c39;
+    }
+    .TiMu {
+      background: white;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .clearfix {
+      font-weight: 650;
+    }
+    ul {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    label {
+      display: block;
+      padding: 5px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    label:hover,
+    label:has(:checked) {
+      background: #e3f5f0;
+    }
+    input {
+      accent-color: #087b6b;
+      margin-right: 12px;
+    }
+  </style>
+  <section class="TiMu">
+    <input type="hidden" id="answertype1" value="0" />
+    <div class="Zy_TItle"><div class="clearfix">1. 【单选题】中华人民共和国的首都是哪座城市？</div></div>
+    <ul>
+      <li>
+        <label><input type="radio" name="a" /><span class="after">上海</span></label>
+      </li>
+      <li>
+        <label><input type="radio" name="a" /><span class="after">北京</span></label>
+      </li>
+      <li>
+        <label><input type="radio" name="a" /><span class="after">南京</span></label>
+      </li>
+    </ul>
+  </section>
+  <section class="TiMu">
+    <input type="hidden" id="answertype2" value="1" />
+    <div class="Zy_TItle"><div class="clearfix">2. 【多选题】以下哪些数是质数？</div></div>
+    <ul>
+      <li>
+        <label><input type="checkbox" /><span class="after">2</span></label>
+      </li>
+      <li>
+        <label><input type="checkbox" /><span class="after">4</span></label>
+      </li>
+      <li>
+        <label><input type="checkbox" /><span class="after">5</span></label>
+      </li>
+    </ul>
+  </section>
+  <section class="TiMu">
+    <input type="hidden" id="answertype3" value="3" />
+    <div class="Zy_TItle"><div class="clearfix">3. 【判断题】地球绕太阳公转。</div></div>
+    <ul>
+      <li>
+        <label><input type="radio" name="c" />正确</label>
+      </li>
+      <li>
+        <label><input type="radio" name="c" />错误</label>
+      </li>
+    </ul>
+  </section>
+  <section class="TiMu">
+    <div class="Zy_TItle"><div class="clearfix">4. 【判断题】太阳是恒星。</div></div>
+    <ul>
+      <li>
+        <label><input type="radio" name="d" checked />正确</label>
+      </li>
+      <li>
+        <label><input type="radio" name="d" />错误</label>
+      </li>
+    </ul>
+  </section>
+  <section class="TiMu">
+    <div class="Zy_TItle">
+      <div class="clearfix">
+        5. 【单选题】图中是什么形状？
+        <svg width="28" height="28"><circle cx="14" cy="14" r="12" fill="#228877" /></svg>
+      </div>
+    </div>
+    <ul>
+      <li>
+        <label><input type="radio" name="e" />圆形</label>
+      </li>
+      <li>
+        <label><input type="radio" name="e" />方形</label>
+      </li>
+    </ul>
+  </section>
+</html>

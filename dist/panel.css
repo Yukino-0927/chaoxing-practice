@@ -1,0 +1,282 @@
+:root {
+  font:
+    14px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: #182f32;
+  background: #f4f7f7;
+  --green: #08786b;
+  --border: #dce5e4;
+  --mute: #637878;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h2,
+h3,
+p {
+  margin: 0;
+}
+header,
+.line,
+.brand,
+.buttons,
+form,
+.option,
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header,
+.heading,
+.progress .line {
+  justify-content: space-between;
+}
+header {
+  padding: 15px 18px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-weight: 750;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  border-radius: 10px 10px 10px 3px;
+  width: 31px;
+  height: 31px;
+  background: #08786b;
+  color: white;
+  font-size: 21px;
+}
+i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #bd872b;
+  margin-right: 6px;
+}
+.online {
+  background: #16a58a;
+}
+main {
+  padding: 18px 15px 32px;
+  max-width: 640px;
+  margin: auto;
+}
+h2 {
+  font-size: 19px;
+}
+h3 {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 9px;
+  color: inherit;
+  min-width: 0;
+  padding: 9px 12px;
+}
+button {
+  cursor: pointer;
+  font-weight: 550;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+button:not(:disabled):hover {
+  filter: brightness(0.94);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #17a593;
+}
+.text {
+  color: var(--green);
+  font-size: 13px;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  margin-left: auto;
+}
+header .text {
+  color: #445f5e;
+}
+.outline {
+  color: var(--green);
+  font-size: 13px;
+}
+.heading button {
+  padding: 6px 13px;
+}
+section,
+article {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: white;
+  padding: 15px;
+  margin-top: 13px;
+  box-shadow: 0 2px 4px #10393204;
+}
+.pair {
+  margin: 0 0 20px;
+}
+.pair form {
+  margin: 12px 0 5px;
+}
+input {
+  width: 100%;
+  flex: 1;
+}
+.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+.buttons button {
+  flex: 1;
+}
+.buttons .primary {
+  flex: 2;
+}
+.config {
+  display: grid;
+  gap: 13px;
+}
+label,
+small,
+.muted,
+p,
+footer,
+details {
+  font-size: 12px;
+  color: var(--mute);
+}
+select {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  color: #193b38;
+  margin-top: 5px;
+}
+.switch {
+  background: #eef3f3;
+  padding: 4px;
+  border-radius: 10px;
+  gap: 3px;
+}
+.switch button {
+  font-size: 13px;
+  background: none;
+  flex: 1;
+  border: 0;
+  padding: 7px 2px;
+  color: var(--mute);
+}
+.switch button[aria-pressed='true'] {
+  background: white;
+  color: #096b5c;
+  box-shadow: 0 1px 4px #163f391b;
+  border-radius: 7px;
+}
+.warn,
+.alert {
+  color: #a35116;
+}
+.alert {
+  background: #fff2df;
+  padding: 11px;
+  border-radius: 9px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.empty {
+  text-align: center;
+  padding: 42px 0;
+}
+p {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.progress {
+  margin: 22px 2px 0;
+  font-size: 13px;
+}
+progress {
+  width: 100%;
+  height: 5px;
+  appearance: none;
+  border: 0;
+  display: block;
+  margin-top: 10px;
+}
+progress::-webkit-progress-bar {
+  background: #e1eae9;
+  border-radius: 9px;
+}
+progress::-webkit-progress-value {
+  background: #14967f;
+  border-radius: 9px;
+}
+article {
+  overflow-wrap: anywhere;
+}
+article .line {
+  font-size: 12px;
+}
+article h3 {
+  margin: 6px 0 11px;
+}
+.success {
+  color: var(--green);
+  font-weight: 650;
+}
+.option {
+  padding: 6px 8px;
+  margin: 3px 0;
+  border-radius: 8px;
+  align-items: baseline;
+}
+.option b {
+  color: var(--mute);
+  font-size: 12px;
+}
+.chosen {
+  background: #e6f6f0;
+  color: #096e5b;
+}
+.chosen strong {
+  margin-left: auto;
+}
+.explain {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 12px;
+  color: #415d5a;
+  font-size: 13px;
+}
+footer {
+  margin-top: 7px;
+}
+details {
+  margin-top: 20px;
+}
+summary {
+  cursor: pointer;
+}
