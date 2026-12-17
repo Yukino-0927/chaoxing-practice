@@ -1,0 +1,48 @@
+name: Windows launchers
+
+on:
+  push:
+    branches: [main]
+    paths: ['*.bat', '.github/workflows/windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check configuration and local pairing from a path with spaces
+        shell: pwsh
+        run: |
+          $dir = New-Item -ItemType Directory -Path "$env:RUNNER_TEMP\知练 测试"
+          Copy-Item -Path '*.bat', '.env.example', 'gateway', 'shared' -Destination $dir -Recurse
+          & "$dir\配置模型.bat"
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash "$dir\.env").Hash -ne (Get-FileHash '.env.example').Hash) {
+            throw 'Failed to create .env from template'
+          }
+          Set-Content "$dir\.env" 'PAIR_TOKEN=windows-test'
+          & "$dir\配置模型.bat"
+          if ($LASTEXITCODE -ne 0 -or (Get-Content "$dir\.env" -Raw).Trim() -ne 'PAIR_TOKEN=windows-test') {
+            throw 'Existing configuration changed'
+          }
+          $server = Start-Process -FilePath "$dir\启动知练.bat" -PassThru
+          try {
+            Start-Sleep -Seconds 2
+            $headers = @{
+              Origin = 'chrome-extension://pgmcmbnojabhcohkgjdkmndhobbmadoj'
+              Authorization = 'Bearer windows-test'
+            }
+            $models = Invoke-RestMethod http://127.0.0.1:17863/models -Method Post -Headers $headers -MaximumRetryCount 5 -RetryIntervalSec 1
+            if ('demo' -notin $models.id) { throw 'Missing offline model' }
+          } finally {
+            if (!$server.HasExited) { $server.Kill($true) }
+          }

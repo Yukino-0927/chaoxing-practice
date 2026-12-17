@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "知练 · 超星 AI 练习助手",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "minimum_chrome_version": "116",
   "description": "识别超星章节练习与作业，生成答案与解析，按需勾选并核对。",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApNJOBtVd+CSPy8EC+LduUuldyUptdsQyIHcwYX3EY9jqxxuAphdNBmMANjkejheI+VSlLKox7FnKbDyZoaDrB4M/TBReIsgOvOJKLBunq3eDsr6Lcc5Hf4x05WtDUqFYA9pimp1jS2UphamL/Eg9gNkw6ku9i2HjlyXiTzJM6IZGYtn6HUfX+2xFNx+rZncJ5UrydwdQbU69IVMdeKQT1VQkuxnJJ8wGR2tI29zav/wObXf8A7zJZsDoD1Euj6MWRNiaEKVOOPxEb4YIyoNMcOMXyOjLiWWUz3p3D51p9AQ8f9Q+QK7FQhZKjgDAStwQBk7z6sGodNgop1MsCvK+6QIDAQAB",

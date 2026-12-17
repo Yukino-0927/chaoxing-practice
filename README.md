@@ -1,4 +1,6 @@
-# 知练 · 超星 AI 练习助手 v0.1.3
+# 知练 · 超星 AI 练习助手 v0.1.4
+
+v0.1.4 新增 Windows 双击启动和模型配置脚本。侧栏会根据系统显示对应的操作提示。
 
 升级时，在 Chrome 扩展管理页重新加载指向新版 `dist` 的知练，回到已打开的课程页点击「扫描本页」。模型配置和运行中的本地服务可继续使用。
 
@@ -6,18 +8,27 @@ v0.1.3 新增超星独立「作业作答」页面支持。打开作业详情中�
 
 本版在浏览器内按每个题目页面的内嵌字体还原中文。部分字形无法识别时会显示方框并跳过该题。字形对照表来自 [OCS 公开字形表](https://cdn.ocsjs.com/resources/font/table.json)，已打包供离线使用。
 
-适用于桌面 Chrome 116+。扩展已构建在 `dist`，本地服务使用 Node.js 22 或更高版本。macOS 启动脚本会查找系统 Node 和 ChatGPT 桌面应用内的 Node。
+适用于桌面 Chrome 116+。扩展已构建在 `dist`，无需安装项目依赖。Windows 请先安装 [Node.js 22 或更高版本](https://nodejs.org/)，安装时保留将 Node.js 加入 PATH 的选项。macOS 启动脚本会查找系统 Node 和 ChatGPT 桌面应用内的 Node。
 
 ## 首次运行
 
-1. 如果拿到的是 ZIP，先解压到固定目录。双击 **启动知练.command**，保持终端打开，复制显示的配对码。也可在项目根目录运行 `node gateway/server.mjs`。
+将 ZIP 完整解压到固定、可写的目录。Windows 和 macOS 使用同一个压缩包。
+
+| 系统 | 启动服务 | 配置在线模型（可选） |
+| --- | --- | --- |
+| Windows | 双击 **启动知练.bat** | 双击 **配置模型.bat** |
+| macOS | 双击 **启动知练.command** | 双击 **配置模型.command** |
+
+1. 按上表启动服务，保持终端打开，复制显示的配对码。也可在解压后的项目根目录运行 `node gateway/server.mjs`。
 2. 在 Chrome 地址栏输入 `chrome://extensions/`，开启「开发者模式」，点「加载已解压的扩展程序」，选择 **dist** 文件夹。
 3. 点击扩展图标打开侧边栏，输入配对码并点「连接」。重新启动服务默认会生成新码，点侧栏右上角可重新连接。
 4. 点「打开本地练习」，或访问 http://127.0.0.1:17863/practice 。选择「离线演示」，点「扫描本页」→「自动勾选」→「开始答题」。应勾选北京、2 和 5、正确，并跳过已答题和图片题。重置练习可重复测试。
 
 ## 使用在线模型
 
-双击 **配置模型.command** 打开本机的 `.env` 文件，也可自行复制 `.env.example` 为 `.env`。在等号右边填写 `DEEPSEEK_API_KEY` 或 `OPENAI_API_KEY`，保存为纯文本。模型名可改。可选的 `COMPAT_BASE_URL` 填写兼容服务根地址（例如含 /v1 的地址），配合 `COMPAT_MODEL` 和 `COMPAT_API_KEY`。服务会追加 /chat/completions。若服务不支持 JSON 模式可设 `COMPAT_JSON=off`。
+按上表打开模型配置。首次运行会从 `.env.example` 创建 `.env`，再次运行会打开已有配置。Windows 会用记事本打开文件，修改后按 Ctrl+S 保存，避免另存为 `.env.txt`。
+
+在等号右边填写 `DEEPSEEK_API_KEY` 或 `OPENAI_API_KEY`，保存为纯文本。模型名可改。可选的 `COMPAT_BASE_URL` 填写兼容服务根地址（例如含 /v1 的地址），配合 `COMPAT_MODEL` 和 `COMPAT_API_KEY`。服务会追加 /chat/completions。若服务不支持 JSON 模式可设 `COMPAT_JSON=off`。
 
 关闭旧终端，重新启动服务并配对。选中已配置的模型，先在本地练习上试用。在线调用按厂商计费。遇到鉴权错误时检查密钥和模型权限。默认配对码每次启动重新生成，亦可在 `PAIR_TOKEN` 填写自选的长随机字符串。请保管好 `.env`，分享时使用发行包。
 

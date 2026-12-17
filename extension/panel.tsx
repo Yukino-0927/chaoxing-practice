@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { activeTab, api, base, empty, poll, scan, send } from './session'
+import { activeTab, api, base, configureModel, empty, poll, scan, send, startService } from './session'
 import type { Session, Model, Row } from './session'
 
 const types = { single: '单选', multiple: '多选', boolean: '判断', unknown: '其他' }
@@ -198,7 +198,7 @@ function Workspace({ tabId }: { tabId: number }) {
           <section className="pair">
             <h3>连接本地服务</h3>
             <p>
-              运行「启动知练.command」，粘贴终端显示的配对码。首次使用在线模型可运行「配置模型.command」。
+              {startService}，粘贴终端显示的配对码。首次使用在线模型，请{configureModel}，保存后重启服务。
             </p>
             <form
               onSubmit={(e) => {

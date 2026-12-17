@@ -2,6 +2,9 @@ import type { Answer, Item, Command } from './types'
 import { validAnswer } from '../shared/validate.mjs'
 
 export const base = 'http://127.0.0.1:17863'
+const suffix = navigator.platform.startsWith('Win') ? '.bat' : navigator.platform.startsWith('Mac') ? '.command' : ''
+export const startService = suffix ? `双击「启动知练${suffix}」` : '运行「node gateway/server.mjs」'
+export const configureModel = suffix ? `双击「配置模型${suffix}」` : '将 .env.example 复制为 .env 并编辑'
 export type Model = { id: string; name: string; model: string; enabled: boolean }
 export type Result = { answer?: Answer; error?: string; ms?: number; tokens?: number; cached?: boolean }
 export type Row = Item & Result & { documentId: string; outcome?: string }
@@ -23,7 +26,7 @@ export async function api<T>(token: string, path: string, body: object = {}): Pr
       redirect: 'error',
     })
   } catch {
-    throw Error('无法连接，请先运行「启动知练.command」')
+    throw Error(`无法连接，请先${startService}`)
   }
   const data = await response.json()
   if (!response.ok) throw Error(data.error || '服务异常')
